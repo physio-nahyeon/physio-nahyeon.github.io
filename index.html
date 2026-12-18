@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김나현 | 골반건강 물리치료사</title>
+<meta name="description" content="근골격계·골반건강 물리치료사 김나현. 여러분의 이야기에 귀기울여 빠른 회복을 통해 일상으로 복귀할 수 있도록 함께 하겠습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#1c3d91;      /* 카드뉴스 기본 남색 */
+    --ink:#1c2a5e;       /* 제목 */
+    --body:#3a3f5c;      /* 본문 */
+    --muted:#6e7491;     /* 날짜·출처 (작은 글씨용으로 대비를 높인 회색) */
+    --bar:#9aa0b8;       /* 출처 옆 얇은 막대 */
+    --line:#dfe3f3;      /* 구분선 */
+    --bg:#eff0fa;        /* 연보라 배경 */
+    --card:#ffffff;
+    --red:#e13a2f;       /* 주의 문구에만 사용 */
+    --deep-red:#a8231a;  /* 소개 강조 문장 (진한 빨강) */
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--bg);color:var(--body);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-size:16px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:4px}
+  [hidden]{display:none !important}
+
+  /* ---------- 레이아웃 ---------- */
+  .layout{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:100vh;
+    background:linear-gradient(to right,var(--card) 339px,var(--line) 339px,var(--line) 340px,var(--bg) 340px)}
+
+  /* ---------- 사이드바 ---------- */
+  .side{
+    background:var(--card);border-right:1px solid var(--line);
+    padding:48px 28px 32px;position:sticky;top:0;height:100vh;overflow:auto;
+    display:flex;flex-direction:column;gap:28px;
+  }
+  .avatar{
+    width:76px;height:76px;border-radius:50%;background:var(--line);overflow:hidden;
+    display:grid;place-items:center;color:var(--navy);font-weight:700;font-size:20px;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .who h1{margin:16px 0 2px;font-size:24px;line-height:1.3;color:var(--ink);letter-spacing:-.02em;font-weight:800}
+  .who .role{margin:0;color:var(--navy);font-weight:600;font-size:15px}
+  .who .intro{margin:14px 0 0;font-size:14px}
+  .nav{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .nav a{
+    text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line);
+    color:var(--ink);font-weight:600;font-size:15px;
+  }
+  .nav a:hover{color:var(--navy)}
+  .btn{
+    display:block;text-align:center;text-decoration:none;
+    background:var(--navy);color:#fff;font-weight:700;font-size:16px;
+    padding:14px 18px;border-radius:10px;
+  }
+  .btn:hover{background:var(--ink)}
+  .channels{margin-top:auto;display:flex;flex-direction:column;gap:6px;font-size:14px}
+  .channels a{text-decoration:none;color:var(--muted)}
+  .channels a:hover{color:var(--navy);text-decoration:underline}
+  .channels b{color:var(--ink);font-weight:600;margin-right:6px}
+
+  /* ---------- 본문 ---------- */
+  .main{padding:56px clamp(24px,5vw,72px) 40px;max-width:860px;width:100%}
+  section{margin-bottom:64px}
+  .label{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:700;font-size:16px;margin:0 0 20px}
+  .label::before{content:"";width:4px;height:19px;background:var(--navy);border-radius:1px;flex:none}
+
+  /* 최신 글: 카드뉴스 한 장처럼 */
+  .feature{
+    background:var(--card);border-radius:18px;padding:36px 40px 34px;
+    box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(28,42,94,.35);
+  }
+  .feature-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px}
+  .feature-top .label{margin:0;white-space:nowrap}
+  .cite{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;line-height:1.4;text-align:right;margin:0}
+  .cite::after{content:"";width:1px;height:18px;background:var(--bar);flex:none}
+  .feature h2{
+    margin:0 0 16px;color:var(--ink);font-weight:800;letter-spacing:-.035em;
+    font-size:clamp(28px,3.6vw,40px);line-height:1.28;max-width:16em;
+  }
+  .feature p{margin:0 0 26px;max-width:34em;font-size:17px}
+  .feature-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:18px}
+  .feature-foot .handle{color:var(--muted);font-size:13px}
+  .read{color:var(--navy);font-weight:700;text-underline-offset:4px}
+
+  /* 글 목록 */
+  .posts{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+  .post{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .post time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;padding-top:3px}
+  .post .cat{display:block;color:var(--navy);font-size:13px;font-weight:600;margin-bottom:2px}
+  .post h3{margin:0 0 4px;font-size:19px;line-height:1.45;color:var(--ink);letter-spacing:-.02em}
+  .post h3 a{text-decoration:none}
+  .post h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+  .post p{margin:0;font-size:15px;max-width:38em}
+  .empty{margin:0;padding:18px 0;border-top:1px solid var(--ink);color:var(--muted);font-size:15px}
+  .more{display:inline-block;margin-top:18px;color:var(--navy);font-weight:600;text-underline-offset:4px}
+
+  /* 소개 */
+  .about-text{font-size:17px;max-width:36em;margin:0 0 32px}
+  .about-text p{margin:0 0 14px}
+  .em{color:var(--deep-red);font-weight:700}
+  .areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;max-width:680px}
+  .areas h3{display:inline-block;margin:0 0 10px;padding:4px 14px;background:var(--navy);color:#fff;font-size:15px;font-weight:600;border-radius:2px}
+  .areas ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .areas li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
+
+  /* 상담 신청 */
+  .consult{background:var(--card);border-radius:18px;padding:36px 40px}
+  .consult h2{margin:0 0 8px;color:var(--ink);font-size:26px;letter-spacing:-.03em;line-height:1.35}
+  .consult .lead{margin:0 0 28px;max-width:34em}
+  .steps{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .num{
+    width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;flex:none;
+    display:grid;place-items:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;
+  }
+  .step-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .step-head strong{color:var(--navy);font-size:16px}
+  .steps p{margin:0;font-size:14px}
+  .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .choice{display:block;text-decoration:none;background:var(--navy);color:#fff;border-radius:12px;padding:18px 22px}
+  .choice:hover{background:var(--ink)}
+  .choice strong{display:block;font-size:17px;letter-spacing:-.01em}
+  .choice span{display:block;font-size:14px;opacity:.85;margin-top:4px;line-height:1.55}
+  .consult .note{
+    margin:26px 0 0;padding-left:12px;border-left:3px solid var(--red);
+    font-size:14px;color:var(--body);max-width:40em;
+  }
+
+  /* 하단: 카드뉴스 맨 아래 줄과 같은 형식 */
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
+
+  /* 아주 좁은 화면에서는 강제 줄바꿈을 풀어 한 줄이 두 번 접히지 않게 */
+  @media (max-width:360px){ .intro br, .about-text br{display:none} }
+
+  /* ---------- 모바일 ---------- */
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;background:var(--bg)}
+    .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:32px 22px 24px;gap:20px}
+    .who{display:grid;grid-template-columns:64px 1fr;column-gap:16px;align-items:center}
+    .avatar{width:64px;height:64px;font-size:17px}
+    .who h1{margin:0}
+    .who .intro{grid-column:1 / -1;font-size:15px}
+    .about-text{font-size:16px}
+    .nav{flex-direction:row;border-top:0;gap:20px;overflow-x:auto}
+    .nav a{border-bottom:0;padding:4px 0;white-space:nowrap}
+    .channels{margin-top:0;flex-direction:row;gap:18px;flex-wrap:wrap}
+    .main{padding:32px 18px 32px}
+    section{margin-bottom:48px}
+    .feature,.consult{padding:26px 22px}
+    .feature-top{margin-bottom:22px}
+    .cite{font-size:12px}
+    .post{grid-template-columns:1fr;gap:4px}
+    .steps{grid-template-columns:1fr;gap:18px}
+    .areas{grid-template-columns:1fr;gap:28px}
+    .choices{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="side">
+    <div class="who">
+      <!-- 프로필 사진: images/profile.jpg 를 같은 이름의 다른 사진으로 바꾸면 바로 바뀝니다 -->
+      <div class="avatar"><img src="images/profile.jpg" alt="김나현 프로필 사진"></div>
+      <div>
+        <h1>김나현</h1>
+        <p class="role">골반건강 물리치료사</p>
+      </div>
+      <p class="intro">여러분의 이야기에 귀기울여 빠른 회복을 통해<br>일상으로 복귀할 수 있도록 함께 하겠습니다.</p>
+    </div>
+
+    <nav class="nav" aria-label="페이지 안 이동">
+      <a href="#posts">블로그 글</a>
+      <a href="#about">소개</a>
+      <a href="#consult">상담 신청</a>
+    </nav>
+
+    <a class="btn" href="#consult">상담 신청하기</a>
+
+    <div class="channels">
+      <a href="https://blog.naver.com/suniiiovo" target="_blank" rel="noopener"><b>블로그</b>suniiiovo</a>
+      <a href="https://www.instagram.com/pelvicphysio_sunii/" target="_blank" rel="noopener"><b>인스타그램</b>@pelvicphysio_sunii</a>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- 최신 글: posts.json(블로그 RSS에서 자동 생성)의 첫 번째 글이 들어갑니다 -->
+    <section aria-labelledby="f-title">
+      <article class="feature">
+        <div class="feature-top">
+          <p class="label">최신 글</p>
+          <p class="cite" id="f-cat" hidden></p>
+        </div>
+        <h2 id="f-title">블로그 새 글을 이곳에서 먼저 보여드려요</h2>
+        <p id="f-summary">글 목록을 불러오지 못했다면 네이버 블로그에서 바로 읽을 수 있어요.</p>
+        <div class="feature-foot">
+          <span class="handle" id="f-date"></span>
+          <a class="read" id="f-link" href="https://blog.naver.com/suniiiovo" target="_blank" rel="noopener">블로그에서 읽기</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="posts" aria-labelledby="posts-title">
+      <h2 class="label" id="posts-title">블로그 글</h2>
+      <ol class="posts" id="post-list" hidden></ol>
+      <p class="empty" id="post-empty">지난 글은 네이버 블로그에서 모두 볼 수 있어요.</p>
+      <a class="more" href="https://blog.naver.com/suniiiovo" target="_blank" rel="noopener">블로그에서 글 더 보기</a>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 class="label" id="about-title">소개</h2>
+      <div class="about-text">
+        <p>현재 부산 소재의 재활병원에서 근골격계 문제를 가진 환자분들을 치료하고 있으며 특히, 골반 건강 문제를 가진 분들을 전문적으로 치료 하고 있습니다.</p>
+        <p>저에게 오시는 환자분들을 보면 <strong class="em">원인을 파악하지 못해</strong> 고생하시다가 여러 병원을 전전하다 오시는 분들이 많습니다.</p>
+        <p>특히, 만성 통증으로 지속되는 통증 환자분들이나 골반 질환을 겪고 있는 분들 같은 경우 주위에 알리지 못하고 혼자 걱정하고 고민하시는 분들이 많습니다.</p>
+        <p>여성분들 같은 경우 초경, 임신/출산, 폐경과 같은 변화를 일생동안 겪게 되는 과정에서 골반 문제가 발생할 수 있는데 워낙 흔하게 나타나다보니 당연하다고 받아들이는 경우가 많습니다.</p>
+        <p>흔하게 나타날 수 있지만, <strong class="em">겪고 있는 문제가 당연한건 아닙니다.</strong></p>
+        <p><strong class="em">찾아오시는 환자분들과 소통하며 원인을 파악하여<br>환자분에게 맞는 필요한 치료를 제공하기 위해<br>최선을 다하고 있습니다.</strong></p>
+      </div>
+      <div class="areas">
+        <div>
+          <h3>근골격계</h3>
+          <ul>
+            <li>이유를 알 수 없는 만성 통증</li>
+            <li>신경 통증 / 신경 마비</li>
+            <li>만성 허리 / 골반 통증</li>
+            <li>급성 손상 / 골절 이후 재활</li>
+            <li>관절염</li>
+            <li>여성암(유방암, 난소암 등) 이후 통증 등</li>
+          </ul>
+        </div>
+        <div>
+          <h3>골반건강문제</h3>
+          <ul>
+            <li>갱년기 증상 및 통증</li>
+            <li>출산 전후 통증 및 회복</li>
+            <li>골반 통증 (천장관절/꼬리뼈/치골결합 통증 등)</li>
+            <li>요실금 / 변실금</li>
+            <li>골반 장기 탈출증</li>
+            <li>성교통 등</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="consult" aria-labelledby="consult-title">
+      <div class="consult">
+        <p class="label">상담 신청</p>
+        <h2 id="consult-title">궁금한 점을 남겨 주세요</h2>
+        <p class="lead">상담 종류를 골라 신청서를 작성해 주세요. 내용을 확인한 뒤 적어 주신 메일로 답장을 드려요.</p>
+        <ol class="steps">
+          <li>
+            <div class="step-head"><span class="num">01</span><strong>신청서 작성</strong></div>
+            <p>나에게 맞는 상담을 골라 신청서를 채워 주세요.</p>
+          </li>
+          <li>
+            <div class="step-head"><span class="num">02</span><strong>내용 확인</strong></div>
+            <p>보내 주신 내용을 읽고 필요하면 추가로 여쭤볼게요.</p>
+          </li>
+          <li>
+            <div class="step-head"><span class="num">03</span><strong>메일 답장</strong></div>
+            <p>적어 주신 메일 주소로 상담 안내를 보내 드려요.</p>
+          </li>
+        </ol>
+        <div class="choices">
+          <!-- 두 버튼 모두 같은 구글 폼으로 가고, '상담 종류'만 미리 채워집니다. 주소는 아래 FORM_LINKS에 넣어요 -->
+          <a class="choice" href="#consult" data-form="pelvic">
+            <strong>골반건강 상담 신청</strong>
+            <span>요실금, 골반 통증, 출산 전후 회복처럼 골반과 관련된 불편함</span>
+          </a>
+          <a class="choice" href="#consult" data-form="msk">
+            <strong>근골격계 상담 신청</strong>
+            <span>목, 허리, 어깨, 무릎처럼 근육과 관절의 통증</span>
+          </a>
+        </div>
+        <p class="note">이 상담은 진단이나 치료를 대신하지 않아요. 갑자기 심해진 통증, 출혈, 열이 있다면 가까운 병원을 먼저 찾아 주세요.</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>@pelvicphysio_sunii</span>
+      <span>blog.naver.com/suniiiovo</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+  // 구글 폼을 만든 뒤 '미리 채워진 링크' 주소를 여기에 붙여 넣으면 상담 버튼이 연결돼요.
+  const FORM_LINKS = {
+    pelvic: "https://docs.google.com/forms/d/e/1FAIpQLSc9L_HxOxcHf6BZcnmYCyBqt72-HAaMGToZIJxRAUzO5s6HyQ/viewform?usp=pp_url&entry.411068749=%EA%B3%A8%EB%B0%98%EA%B1%B4%EA%B0%95+%EC%83%81%EB%8B%B4",   // 골반건강 상담
+    msk: "https://docs.google.com/forms/d/e/1FAIpQLSc9L_HxOxcHf6BZcnmYCyBqt72-HAaMGToZIJxRAUzO5s6HyQ/viewform?usp=pp_url&entry.411068749=%EA%B7%BC%EA%B3%A8%EA%B2%A9%EA%B3%84+%EC%83%81%EB%8B%B4"       // 근골격계 상담
+  };
+
+  // posts.json은 GitHub Actions가 네이버 블로그 RSS를 읽어 3시간마다 갱신합니다.
+  const fmt = d => (d || "").replaceAll("-", ".");
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    return el;
+  };
+  const outLink = (el, href) => { el.href = href; el.target = "_blank"; el.rel = "noopener"; return el; };
+
+  document.querySelectorAll("[data-form]").forEach(a => {
+    const url = FORM_LINKS[a.dataset.form];
+    if (url) outLink(a, url);
+  });
+
+  fetch("posts.json", { cache: "no-cache" })
+    .then(res => res.ok ? res.json() : Promise.reject(res.status))
+    .then(data => {
+      const posts = (data && data.posts) || [];
+      if (!posts.length) return;
+      const [first, ...rest] = posts;
+
+      document.getElementById("f-title").textContent = first.title;
+      document.getElementById("f-summary").textContent = first.summary || "";
+      document.getElementById("f-date").textContent = fmt(first.date);
+      document.getElementById("f-link").href = first.link;
+      if (first.category) {
+        const cat = document.getElementById("f-cat");
+        cat.textContent = first.category;
+        cat.hidden = false;
+      }
+
+      const list = document.getElementById("post-list");
+      rest.slice(0, 5).forEach(p => {
+        const li = make("li", "post");
+        const time = make("time", null, fmt(p.date));
+        time.dateTime = p.date;
+        const box = make("div");
+        if (p.category) box.append(make("span", "cat", p.category));
+        const h3 = make("h3");
+        h3.append(outLink(make("a", null, p.title), p.link));
+        box.append(h3);
+        if (p.summary) box.append(make("p", null, p.summary));
+        li.append(time, box);
+        list.append(li);
+      });
+      if (list.children.length) {
+        list.hidden = false;
+        document.getElementById("post-empty").hidden = true;
+      }
+    })
+    .catch(() => { /* 불러오지 못하면 블로그 링크 안내가 그대로 보입니다 */ });
+</script>
+</body>
+</html>
