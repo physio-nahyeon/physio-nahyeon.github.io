@@ -43,7 +43,7 @@ jobs:
       - name: 게시할 파일 모으기
         run: |
           mkdir -p _site
-          cp *.html posts.json _site/
+          for f in *.html *.xml *.txt posts.json; do [ -e "$f" ] && cp "$f" _site/; done
           if [ -d images ]; then cp -r images _site/; fi
 
       - uses: actions/configure-pages@v5

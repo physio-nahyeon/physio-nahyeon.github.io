@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://physio-nahyeon.github.io/sitemap.xml

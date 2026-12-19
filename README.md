@@ -8,6 +8,7 @@ GitHub Pages로 게시하는 홈페이지예요. 네이버 블로그(suniiiovo)�
 |---|---|
 | `index.html` | 메인 홈페이지 (사이드바형) |
 | `links.html` | 인스타그램 프로필 링크용 페이지 (링크 카드형) |
+| `sitemap.xml`, `robots.txt` | 검색엔진(구글·네이버)이 홈페이지 페이지 목록을 읽어 가는 파일 |
 | `posts.json` | 블로그 글 목록. 자동으로 채워지니 직접 고치지 않아도 돼요 |
 | `scripts/fetch_posts.py` | 네이버 블로그 RSS를 읽어 `posts.json`을 만드는 프로그램 |
 | `.github/workflows/update-site.yml` | 3시간마다 위 프로그램을 실행하고 사이트를 다시 게시하는 자동 작업 |
